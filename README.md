@@ -1,0 +1,9 @@
+ -make a dictionary of library names and their folder paths
+ -for each library in the dictionary:
+    -make an empty list to hold titles and information to be corrected
+    -for each file in the library's folder:
+    -check weather the file is a movie or TV show, using their respective checks
+     -Movies: check that file exists in its own folder, that the folder is named by the movie title and its year of release, and that the video file inside fits what the folder is named, and dated by.
+     -TV: check that the file exists in its own folder, that contains a seasons folder that contains the episodes within that season by name, and date released (an episode code IE S01E01)
+  -if there are any discrepancies between what is listed, and what is correct, save what is wrong with the file, and add it to the list 
+  -print the to-be-corrected list
