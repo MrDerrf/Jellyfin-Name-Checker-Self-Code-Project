@@ -16,10 +16,14 @@ for kind, path in library.items():
     for file in Path(path).rglob("*"):
         if file.suffix.lower() in Video_Extensions:
             if kind == "Movies":
+                ending = file.stem[-6:]
                 if file.parent == Path(path):
                     to_be_corrected.append((file.name, "not in its own folder"))
                 elif file.stem != file.parent.name:
                     to_be_corrected.append((file.name, "folder and file do not share same name"))
+                elif not (ending[0] == "(" and ending[-1] == ")" and ending[1:5].isdigit()):
+                    to_be_corrected.append((file.name, "file's year label incorrect or missing"))
+
             elif kind == "TV":
                 pass
     for name, problem in to_be_corrected:
