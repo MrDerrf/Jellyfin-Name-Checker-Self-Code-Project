@@ -23,8 +23,11 @@ for kind, path in library.items():
                     to_be_corrected.append((file.name, "folder and file do not share same name"))
                 elif not (ending[0] == "(" and ending[-1] == ")" and ending[1:5].isdigit()):
                     to_be_corrected.append((file.name, "file's year label incorrect or missing"))
-
             elif kind == "TV":
-                pass
+                if file.parent.parent.parent != Path(path):
+                    to_be_corrected.append((file.name, "not in Show/Season folder"))
+                elif not (file.parent.name.startswith("Season ") and file.parent.name[7:].isdigit()):
+                    to_be_corrected.append((file.name, "season folder not name 'Season ##"))
+
     for name, problem in to_be_corrected:
         print(f"{name}: {problem}")
